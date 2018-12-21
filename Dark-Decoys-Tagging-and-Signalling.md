@@ -7,8 +7,8 @@ We do however need multiple cryptographic keys now. And we do want a variable-le
 ## New tag format
 
 ```
-[ Variable-Size Payload ][ Representative ][ Fixed-Size Payload ][ FSP GMAC  ][ Suffix  ]
- \    variable size    /  \   32 bytes*  /  \     4 bytes*     / \ 16 bytes* /\ 4 bytes /
+[Variable-Size Payload][Representative][Fixed-Size Payload][ FSP GMAC  ][ Suffix  ]
+ \   variable size   /  \  32 bytes* /  \    4 bytes*    / \ 16 bytes* /\ 4 bytes /
 ```
 
 \* before reverse encoding, that will increase the size by 33%.
