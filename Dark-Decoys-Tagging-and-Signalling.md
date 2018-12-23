@@ -6,12 +6,17 @@ We do however need multiple cryptographic keys now. And we do want a variable-le
 
 ## New tag format
 
+High-level decryption algorithm:
+1. extract shared_secret from Representative and generate encryption keys
+1. decrypt Fixed-Size Payload, which will contain size of Variable-Size Payload
+1. decrypt Variable-Size Payload
+
 ```
-[Variable-Size Payload][Representative][Fixed-Size Payload][ FSP GMAC  ][ Suffix  ]
- \   variable size   /  \  32 bytes* /  \    4 bytes*    / \ 16 bytes* /\ 4 bytes /
+[     VSP    ][VSP GMAC][Representative][ FSP  ][ FSP GMAC ][ Suffix ]
+ \ variable* /  \ 16* /   \ 32 bytes* /  \ 6* /  \   16*  /  \  4   /
 ```
 
-\* before reverse encoding, that will increase the size by 33%.
+\* before base64-style encoding. Actual size on the wire will increase by 33%.
 
 ### Representative
 
