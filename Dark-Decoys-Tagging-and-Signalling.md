@@ -51,7 +51,7 @@ This gives us a Key Derivation Function, that is able to generate a stream, whic
 
 Encrypted with AES-128-GCM, using FSP_key and FSP_iv.
 
- * size of VSP [2 bytes, BigEndian uint16] 
+ * size of encrypted VSP [2 bytes, BigEndian uint16] - MUST be divisible by 3
  * flags [1 byte]
  * Unassigned [3 bytes]
 
