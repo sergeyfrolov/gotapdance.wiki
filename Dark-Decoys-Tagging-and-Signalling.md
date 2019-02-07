@@ -45,6 +45,7 @@ This gives us a Key Derivation Function, that is able to generate a stream, whic
 1. `FSP_iv` = next 12 bytes
 1. `VSP_key` = next 16 bytes
 1. `VSP_iv` = next 12 bytes
+1. `new_master_secret` = next 48 bytes
 1. `DarkDecoy_seed` = next 16 bytes
 
 ### FSP - fixed-size payload
